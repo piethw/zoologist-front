@@ -19,8 +19,8 @@ flipper_length_mm = st.number_input("Flipper length (mm)", min_value=0.0, value=
 body_mass_g = st.number_input("Body mass (g)", min_value=0.0, value=4200.0, step=50.0)
 sex = st.radio("Sex", ["Male", "Female"])
 
-# 2. The API's address, kept in one variable, to switch to the cloud version later
-API_URL = "http://127.0.0.1:8000/predict"
+# 2. The API's address, kept in one variable
+API_URL = st.secrets["API_URL"].rstrip("/") + "/predict"
 
 
 # 3. The dictionary to hold the parameters sent to the API
